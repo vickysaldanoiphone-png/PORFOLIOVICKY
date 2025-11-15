@@ -1,0 +1,453 @@
+/* Reset sencillo */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    background: #f5ede3;
+    color: #3d3d3d;
+}
+
+/* NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #e8dccf;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 6%;
+    border-bottom: 2px solid #d4c4b0;
+    /* nuevo */
+    position: relative;
+}
+
+.nav-logo {
+    font-weight: 600;
+    color: #5a4a3a;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #5a4a3a;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+    background: #d4c4b0;
+}
+
+.nav-links a.active {
+    background: #a8956c;
+    color: #ffffff;
+}
+
+/* asegurar que navbar sea contenedor relativo */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #e8dccf;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 6%;
+    border-bottom: 2px solid #d4c4b0;
+    /* nuevo */
+    position: relative;
+}
+
+/* mantener el checkbox accesible pero oculto visualmente */
+.nav-toggle {
+    position: absolute;
+    left: -9999px;
+    /* aún funciona con :checked */
+}
+
+/* HAMBURGUESA (CSS-only) */
+.nav-toggle-label {
+    display: none;
+    width: 42px;
+    height: 36px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    /* nuevo: asegurar que quede encima del nav */
+    position: relative;
+    z-index: 40;
+}
+
+.nav-toggle-label span {
+    display: block;
+    height: 3px;
+    width: 26px;
+    background: #5a4a3a;
+    border-radius: 3px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+/* HAMBURGUESA - botón */
+.hamburger {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 6px;
+    cursor: pointer;
+}
+.hamburger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: #5a4a3a;
+    border-radius: 3px;
+    margin: 4px 0;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+/* Responsive: mostrar hamburguesa y ocultar links por defecto */
+@media (max-width: 700px) {
+    .navbar {
+        padding: 0.6rem 4%;
+    }
+
+    /* mostrar hamburguesa */
+    .hamburger {
+        display: block;
+        position: absolute;
+        right: 4%;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 120;
+    }
+
+    /* ocultar nav por defecto */
+    .nav-links {
+        position: absolute;
+        top: 64px; /* abajo de la navbar */
+        left: 4%;
+        right: 4%;
+        background: #e8dccf;
+        flex-direction: column;
+        gap: 0;
+        width: calc(100% - 8%);
+        display: none;
+        padding: 0.6rem;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        z-index: 110;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 0.8rem 1rem;
+        width: 100%;
+    }
+
+    /* cuando el body tiene la clase nav-open mostramos el nav */
+    body.nav-open .nav-links {
+        display: flex;
+    }
+}
+
+/* SECCIONES GENERALES */
+.seccion {
+    padding: 3.5rem 8%;
+    background: #ede5d7;
+    margin-top: 1.5rem;
+}
+
+.seccion h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #5a4a3a;
+}
+
+/* HERO */
+.hero {
+    padding: 4rem 8% 3rem;
+    margin-top: 1.5rem;
+    background: #ede5d7;
+}
+
+.hero-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.hero-texto h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: #5a4a3a;
+}
+
+.hero-texto h1 span {
+    font-weight: 700;
+}
+
+.hero-texto p {
+    max-width: 450px;
+    color: #6b5b4b;
+}
+
+.hero-foto img {
+    width: 260px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 3px solid #c4b39a;
+}
+
+/* SOBRE MI */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    background: #f5ede3;
+    color: #3d3d3d;
+}
+
+.seccion {
+    padding: 3.5rem 8%;
+    background: #ede5d7;
+    margin-top: 1.5rem;
+}
+
+.sobre-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+.sobre-texto {
+    line-height: 1.6;
+    color: #5a4a3a;
+
+}
+
+.sobre-imagen img {
+    max-width: 260px;
+    width: 100%;
+    display: block;
+    margin-left: auto;
+    border-radius: 18px;
+    border: 2px solid #c4b39a;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONOCIMIENTOS */
+.conocimientos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.icono {
+    width: 80px;
+    height: 80px;
+    border-radius: 18px;
+    background: #d4c4b0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: #5a4a3a;
+}
+
+/* PROYECTOS */
+.proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.card-proyecto {
+    background: #e8dccf;
+    border-radius: 18px;
+    border: 2px solid #c4b39a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img img {
+    width: 100%;
+    display: block;
+    height: 150px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1rem 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.card-body h3 {
+    font-size: 1.1rem;
+    color: #5a4a3a;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    color: #6b5b4b;
+}
+
+.card-footer {
+    margin-top: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* CONTACTO */
+.seccion-contacto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 2rem;
+}
+
+.card-contacto {
+    background: #e8dccf;
+    padding: 2rem 2.5rem;
+    border-radius: 25px;
+    max-width: 500px;
+    width: 100%;
+    border: 2px solid #c4b39a;
+}
+
+.card-contacto h2 {
+    margin-bottom: 1.5rem;
+    color: #5a4a3a;
+}
+
+.card-contacto form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.card-contacto label {
+    font-size: 0.9rem;
+    color: #5a4a3a;
+}
+
+.card-contacto input,
+.card-contacto textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 3px;
+    border: 1px solid #d4c4b0;
+    font-size: 0.9rem;
+    background: #faf7f2;
+}
+
+.card-contacto button {
+    margin-top: 0.8rem;
+    align-self: center;
+    padding: 0.5rem 1.5rem;
+    border-radius: 5px;
+    border: none;
+    background: #a8956c;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.card-contacto button:hover {
+    background: #8f7d5a;
+}
+
+.contacto-datos {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #5a4a3a;
+}
+
+/* CONTROLES TEXTO */
+.controles-texto {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+.controles-texto button {
+    padding: 0.6rem 1rem;
+    background: #a8956c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.controles-texto button:hover {
+    background: #8f7d5a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .hero-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-texto p {
+        margin: 0 auto;
+    }
+
+    .sobre-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem;
+    }
+
+    .navbar {
+        justify-content: center;
+        gap: 1rem;
+    }
+}
+
+.msg {
+    margin-top: 10px;
+    font-weight: 600;
+    text-align: center;
+    color: #5a4a3a;
+}
+

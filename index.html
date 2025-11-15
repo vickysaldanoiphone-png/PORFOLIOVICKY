@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículum</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-logo">Victoria Saldaño</div>
+
+        <button id="hamburger" class="hamburger" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sobre-mi.html">Sobre mí</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="curriculum.html">Currículum</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="controles">
+            <div class="controles-texto">
+                <button id="aumentar">Aumentar tamaño</button>
+                <button id="disminuir">Disminuir tamaño</button>
+            </div>
+            
+            <div class="controles-tema">
+                <button id="tema-dia">☀️ Día</button>
+                <button id="tema-noche">🌙 Noche</button>
+            </div>
+        </div>
+
+        <div class="hero-contenido">
+            <div class="hero-texto">
+                <h1>Hola, soy <span>Victoria Saldaño</span></h1>
+                <p>Tengo 21 años, estoy en tercer año de la licenciatura en Negocios Digitales. Vivo en Monte Grande, zona sur de Buenos Aires</p>
+            </div>
+
+            <div class="hero-foto">
+                <img src="img/fotodeperfil.jpg" alt="Foto de perfil">
+            </div>
+        </div>
+    </section>
+
+    <script src="js/menu.js" defer></script>
+    <script>
+        (function(){
+            const btnAumentar = document.getElementById('aumentar');
+            const btnDisminuir = document.getElementById('disminuir');
+            const btnDia = document.getElementById('tema-dia');
+            const btnNoche = document.getElementById('tema-noche');
+            const heroTexto = document.querySelector('.hero-texto');
+            let tamaño = 16;
+
+            btnAumentar.addEventListener('click', () => {
+                tamaño += 2;
+                heroTexto.style.fontSize = tamaño + 'px';
+            });
+
+            btnDisminuir.addEventListener('click', () => {
+                if(tamaño > 12) {
+                    tamaño -= 2;
+                    heroTexto.style.fontSize = tamaño + 'px';
+                }
+            });
+
+            btnDia.addEventListener('click', () => {
+                document.body.classList.remove('tema-noche');
+                document.body.classList.add('tema-dia');
+                localStorage.setItem('tema', 'dia');
+            });
+
+            btnNoche.addEventListener('click', () => {
+                document.body.classList.remove('tema-dia');
+                document.body.classList.add('tema-noche');
+                localStorage.setItem('tema', 'noche');
+            });
+
+            const temaSaved = localStorage.getItem('tema') || 'dia';
+            document.body.classList.add('tema-' + temaSaved);
+        })();
+    </script>
+
+    <style>
+        .controles {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-items: center;
+}
+
+.controles-texto {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+}
+
+.controles-tema {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+}
+
+.controles-texto button,
+.controles-tema button {
+    padding: 0.6rem 1rem;
+    background: #a8956c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.controles-texto button:hover,
+.controles-tema button:hover {
+    background: #8f7d5a;
+}
+
+body.tema-noche {
+    background: #1a1a1a;
+    color: #e0e0e0;
+}
+
+body.tema-noche .navbar {
+    background: #2d2d2d;
+    border-bottom-color: #444;
+}
+
+body.tema-noche .nav-links a {
+    color: #e0e0e0;
+}
+
+body.tema-noche .nav-links a:hover {
+    background: #404040;
+}
+
+body.tema-noche .seccion {
+    background: #252525;
+    color: #e0e0e0;
+}
+
+body.tema-noche .seccion h2 {
+    color: #e0e0e0;
+}
+
+body.tema-noche .hero {
+    background: #252525;
+}
+
+body.tema-noche .hero-texto h1 {
+    color: #e0e0e0;
+}
+
+body.tema-noche .hero-texto p {
+    color: #b0b0b0;
+}
+
+body.tema-noche .card-proyecto {
+    background: #2d2d2d;
+    border-color: #404040;
+}
+
+body.tema-noche .card-body h3 {
+    color: #e0e0e0;
+}
+
+body.tema-noche .card-body p {
+    color: #b0b0b0;
+}
+
+body.tema-noche .sobre-texto {
+    color: #e0e0e0;
+}
+
+body.tema-noche .icono {
+    background: #404040;
+    color: #e0e0e0;
+}
+
+body.tema-noche .card-contacto {
+    background: #2d2d2d;
+    border-color: #404040;
+}
+
+body.tema-noche .card-contacto h2 {
+    color: #e0e0e0;
+}
+
+body.tema-noche .card-contacto label {
+    color: #e0e0e0;
+}
+
+body.tema-noche .card-contacto input,
+body.tema-noche .card-contacto textarea {
+    background: #1a1a1a;
+    border-color: #404040;
+    color: #e0e0e0;
+}
+    </style>
+
+</body>
+</html>
